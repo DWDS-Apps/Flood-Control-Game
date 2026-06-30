@@ -1,5 +1,5 @@
 name: flood_control_game
-description: "Flood Control: Buwaya Escape — endless runner"
+description: "Flood Control — endless runner"
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -22,6 +22,14 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   hive_generator: ^2.0.1
   build_runner: ^2.4.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/app_icon.png"
+  adaptive_icon_background: "#1A1A2E"
+  adaptive_icon_foreground: "assets/app_icon.png"
 
 flutter:
   uses-material-design: true

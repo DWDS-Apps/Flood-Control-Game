@@ -138,63 +138,73 @@ class _GameScreenState extends State<GameScreen> {
     }).toList();
 
     return Scaffold(
-      body: Stack(
-        children: [
-          _inputController.buildGestureDetector(GameWidget(game: _game), _game),
-          if (!_showGameOver)
-            GameHud(
-              money: _game.scoringSystem.money,
-              distance: _game.scoringSystem.distance,
-              combo: _game.scoringSystem.combo,
-              floodProximity: floodWarning.clamp(0.0, 1.0),
-              onPause: _togglePause,
-              activePowerUps: activePUs,
-            ),
-          if (_isPaused && !_showGameOver)
-            Container(
-              color: Colors.black54,
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text(
-                      'PAUSED',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'monospace',
-                        fontSize: 36,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    ElevatedButton(
-                      onPressed: _togglePause,
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 48,
-                          vertical: 16,
-                        ),
-                      ),
-                      child: const Text('RESUME'),
-                    ),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: _goHome,
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 48,
-                          vertical: 16,
-                        ),
-                      ),
-                      child: const Text('QUIT'),
-                    ),
-                  ],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return Stack(
+            children: [
+              SizedBox(
+                width: constraints.maxWidth,
+                height: constraints.maxHeight,
+                child: _inputController.buildGestureDetector(
+                  GameWidget(game: _game), _game,
                 ),
               ),
-            ),
-          if (_showGameOver && _lastResult != null)
-            _buildGameOverOverlay(),
-        ],
+              if (!_showGameOver)
+                GameHud(
+                  money: _game.scoringSystem.money,
+                  distance: _game.scoringSystem.distance,
+                  combo: _game.scoringSystem.combo,
+                  floodProximity: floodWarning.clamp(0.0, 1.0),
+                  onPause: _togglePause,
+                  activePowerUps: activePUs,
+                ),
+              if (_isPaused && !_showGameOver)
+                Container(
+                  color: Colors.black54,
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          'PAUSED',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontFamily: 'monospace',
+                            fontSize: 36,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        ElevatedButton(
+                          onPressed: _togglePause,
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 48,
+                              vertical: 16,
+                            ),
+                          ),
+                          child: const Text('RESUME'),
+                        ),
+                        const SizedBox(height: 16),
+                        ElevatedButton(
+                          onPressed: _goHome,
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 48,
+                              vertical: 16,
+                            ),
+                          ),
+                          child: const Text('QUIT'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (_showGameOver && _lastResult != null)
+                _buildGameOverOverlay(),
+            ],
+          );
+        },
       ),
     );
   }
