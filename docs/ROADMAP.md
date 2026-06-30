@@ -6,99 +6,99 @@
 
 ## Phase 0: Project Setup
 
-- [ ] Initialize Flutter project with Flame engine
-- [ ] Set up folder structure (components, systems, assets, etc.)
-- [ ] Configure game loop (60 FPS target)
-- [ ] Set up local save system
-- [ ] Add AGENTS.md for coding agent instructions
-- [ ] Create placeholder assets (colored rectangles for prototyping)
+- [x] Initialize Flutter project with Flame engine
+- [x] Set up folder structure (components, systems, assets, etc.)
+- [x] Configure game loop (60 FPS target)
+- [x] Set up local save system
+- [x] Add AGENTS.md for coding agent instructions
+- [x] Create placeholder assets (colored rectangles for prototyping)
 
 ---
 
 ## Phase 1: Core Runner
 
-- [ ] Create endless runner ground / lane system
-- [ ] Implement player entity with auto-run
-- [ ] Implement lane switching (swipe left / right)
-- [ ] Implement jump mechanic (swipe up)
-- [ ] Implement slide mechanic (swipe down)
-- [ ] Add player running animation
-- [ ] Add camera follow / world scroll
+- [x] Create endless runner ground / lane system
+- [x] Implement player entity with auto-run
+- [x] Implement lane switching (swipe left / right)
+- [x] Implement jump mechanic (swipe up)
+- [x] Implement slide mechanic (swipe down)
+- [x] Add player running animation (placeholder rect — no sprites yet)
+- [x] Add camera follow / world scroll
 
 ---
 
 ## Phase 2: Flood Mechanic
 
-- [ ] Implement rising flood sprite at bottom of screen
-- [ ] Flood chases player at increasing speed
-- [ ] Game Over when flood catches player
-- [ ] Flood speed scales with time
-- [ ] Visual flood warning indicator
+- [x] Implement rising flood sprite at bottom of screen
+- [x] Flood chases player at increasing speed
+- [x] Game Over when flood catches player
+- [x] Flood speed scales with time
+- [x] Visual flood warning indicator
 
 ---
 
 ## Phase 3: Obstacles
 
-- [ ] Obstacle spawn system (random, timed)
-- [ ] Obstacle types (small: slow down, large: Game Over)
-- [ ] Collision detection (player vs obstacle)
-- [ ] Small obstacle: speed penalty
-- [ ] Large obstacle: immediate Game Over
-- [ ] Obstacle density increases over time
-- [ ] Obstacle sprites (trees, cars, barriers, cones, debris, signs, benches, poles)
+- [x] Obstacle spawn system (random, timed)
+- [x] Obstacle types (small: slow down, large: Game Over)
+- [x] Collision detection (player vs obstacle)
+- [x] Small obstacle: speed penalty
+- [x] Large obstacle: immediate Game Over
+- [x] Obstacle density increases over time
+- [x] Obstacle sprites (placeholder rectangles used)
 
 ---
 
 ## Phase 4: Luggage & Scoring
 
-- [ ] Luggage entity with random spawn
-- [ ] 5 luggage tiers (Small Bag, Backpack, Suitcase, Luxury, Golden)
-- [ ] Rare luggage spawn logic
-- [ ] Money value per luggage tier
-- [ ] Collection animation / feedback
-- [ ] HUD: money counter
-- [ ] HUD: distance counter
-- [ ] Final score calculation (money + distance + combo + power-ups)
-- [ ] High score save & display
+- [x] Luggage entity with random spawn
+- [x] 5 luggage tiers (Small Bag, Backpack, Suitcase, Luxury, Golden)
+- [x] Rare luggage spawn logic
+- [x] Money value per luggage tier
+- [x] Collection animation / feedback
+- [x] HUD: money counter
+- [x] HUD: distance counter
+- [x] Final score calculation (money + distance + combo + power-ups)
+- [x] High score save & display
 
 ---
 
 ## Phase 5: Combo System
 
-- [ ] Track consecutive luggage pickups
-- [ ] Combo multiplier tiers (x2, x3, x5)
-- [ ] Reset combo on miss
-- [ ] Combo HUD display
+- [x] Track consecutive luggage pickups
+- [x] Combo multiplier tiers (x2, x3, x5)
+- [x] Reset combo on miss
+- [x] Combo HUD display
 
 ---
 
 ## Phase 6: Power-ups
 
 ### MVP (3)
-- [ ] Speed Boost
-- [ ] Magnet (attract nearby luggage)
-- [ ] Shield (block one collision)
+- [x] Speed Boost
+- [x] Magnet (attract nearby luggage)
+- [x] Shield (block one collision)
 
 ### Post-MVP (3)
-- [ ] Double Money
-- [ ] Slow Flood
-- [ ] Lucky Luggage (rarer spawns)
+- [x] Double Money (enabled, spawns in game)
+- [x] Slow Flood (enabled, spawns in game)
+- [x] Lucky Luggage (enabled, spawns in game)
 
 ### Shared
-- [ ] Power-up spawn logic
-- [ ] Power-up duration timers
-- [ ] Visual feedback per power-up
+- [x] Power-up spawn logic
+- [x] Power-up duration timers
+- [x] Visual feedback per power-up (HUD badges)
 
 ---
 
 ## Phase 7: Game Over Flow
 
-- [ ] Game Over screen layout
-- [ ] Display stats (distance, money, luggage, combo, final score)
-- [ ] New High Score badge
-- [ ] Play Again button
-- [ ] Home button
-- [ ] Watch Ad to Continue
+- [x] Game Over screen layout
+- [x] Display stats (distance, money, luggage, combo, final score)
+- [x] New High Score badge
+- [x] Play Again button
+- [x] Home button
+- [ ] Watch Ad to Continue (placeholder)
 
 ---
 
@@ -115,11 +115,11 @@
 
 ## Phase 9: Economy & Shop
 
-- [ ] Cash currency system
-- [ ] Gem (premium) currency system
-- [ ] Shop UI (skins, cosmetics, animations)
-- [ ] Skin purchase flow
-- [ ] Skin equipping
+- [x] Cash currency system
+- [x] Gem (premium) currency system
+- [x] Shop UI (skins, cosmetics, animations)
+- [x] Skin purchase flow (buy with cash/gems)
+- [x] Skin equipping
 
 ---
 
@@ -136,45 +136,46 @@
 
 ## Phase 11: Progression & XP
 
-- [ ] XP system (earned per run)
+- [x] XP system (earned per run)
 - [ ] XP unlocks (skins, hats, animations, trails)
-- [ ] Level-up feedback
+- [x] Level-up feedback
 
 ---
 
 ## Phase 12: Audio
 
-- [ ] Background music (fast-paced, energetic)
-- [ ] SFX: jump
-- [ ] SFX: pickup / cash
-- [ ] SFX: splash / flood
-- [ ] SFX: collision
-- [ ] SFX: explosion
-- [ ] SFX: victory
-- [ ] Volume settings
+- [x] Audio manager shell (playSfx/playBgm with volume gates)
+- [ ] Background music (fast-paced, energetic) — needs asset files
+- [ ] SFX: jump — needs asset files
+- [ ] SFX: pickup / cash — needs asset files
+- [ ] SFX: splash / flood — needs asset files
+- [ ] SFX: collision — needs asset files
+- [ ] SFX: explosion — needs asset files
+- [ ] SFX: victory — needs asset files
+- [x] Volume settings (sound/music toggles in Settings)
 
 ---
 
 ## Phase 13: UI & Menus
 
-- [ ] Main Menu (Play, Shop, Leaderboards, Settings)
-- [ ] Settings screen (sound, sensitivity, etc.)
-- [ ] Pause menu
-- [ ] Leaderboards screen (local MVP)
-- [ ] Achievements screen
+- [x] Main Menu (Play, Shop, Leaderboards, Settings)
+- [x] Settings screen (sound, music toggles)
+- [x] Pause menu
+- [x] Leaderboards screen (local stats)
+- [x] Achievements screen
 
 ---
 
 ## Phase 14: Achievements
 
-- [ ] First Escape
-- [ ] Rescue 10 Luggage
-- [ ] Rescue 100 Luggage
-- [ ] Millionaire
-- [ ] Combo Master
-- [ ] Marathon Runner
-- [ ] Flood Survivor
-- [ ] Lucky Collector
+- [x] First Escape
+- [x] Rescue 10 Luggage
+- [x] Rescue 100 Luggage
+- [x] Millionaire
+- [x] Combo Master
+- [x] Marathon Runner
+- [x] Flood Survivor
+- [x] Lucky Collector
 
 ---
 
@@ -190,7 +191,7 @@
 
 ## Phase 16: Polish & Release
 
-- [ ] Splash screen
+- [x] Splash screen
 - [ ] App icon
 - [ ] Android APK build
 - [ ] Crash reporting (Firebase Crashlytics)
