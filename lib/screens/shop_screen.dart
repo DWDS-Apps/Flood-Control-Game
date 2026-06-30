@@ -47,6 +47,7 @@ class _ShopScreenState extends State<ShopScreen> {
       skin.id,
       skin.priceCash,
       skin.priceGems,
+      minLevel: skin.minLevel,
     );
     if (ok) {
       SaveManager.savePlayerData(widget.playerData);
@@ -56,9 +57,12 @@ class _ShopScreenState extends State<ShopScreen> {
         context,
       ).showSnackBar(SnackBar(content: Text('${skin.name} purchased!')));
     } else {
+      final msg = widget.playerData.level < skin.minLevel
+          ? 'Requires Level ${skin.minLevel}'
+          : 'Not enough currency!';
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Not enough currency!')));
+      ).showSnackBar(SnackBar(content: Text(msg)));
     }
   }
 
@@ -141,13 +145,18 @@ class _ShopScreenState extends State<ShopScreen> {
                             child: const Text('EQUIP'),
                           )
                         : ElevatedButton(
-                            onPressed: skin.priceCash > 0 || skin.priceGems > 0
-                                ? () => _buySkin(skin)
-                                : null,
+                            onPressed:
+                                skin.minLevel <= widget.playerData.level &&
+                                        (skin.priceCash > 0 ||
+                                            skin.priceGems > 0)
+                                    ? () => _buySkin(skin)
+                                    : null,
                             child: Text(
-                              skin.priceCash > 0
-                                  ? '\$${skin.priceCash}'
-                                  : '💎${skin.priceGems}',
+                              widget.playerData.level < skin.minLevel
+                                  ? 'Lv${skin.minLevel}'
+                                  : skin.priceCash > 0
+                                      ? '\$${skin.priceCash}'
+                                      : '💎${skin.priceGems}',
                             ),
                           ),
                   ),

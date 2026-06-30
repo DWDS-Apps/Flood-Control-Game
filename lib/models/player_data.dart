@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'skin.dart';
 
 class PlayerData extends ChangeNotifier {
   PlayerData();
@@ -82,7 +83,8 @@ class PlayerData extends ChangeNotifier {
     }
   }
 
-  bool buySkin(String id, int cashCost, int gemCost) {
+  bool buySkin(String id, int cashCost, int gemCost, {int minLevel = 1}) {
+    if (level < minLevel) return false;
     if (cash >= cashCost && gems >= gemCost) {
       cash -= cashCost;
       gems -= gemCost;
@@ -91,6 +93,17 @@ class PlayerData extends ChangeNotifier {
       return true;
     }
     return false;
+  }
+
+  void autoUnlockSkins(List<Skin> allSkins) {
+    bool changed = false;
+    for (final skin in allSkins) {
+      if (!ownedSkins.contains(skin.id) && level >= skin.minLevel && skin.priceCash == 0 && skin.priceGems == 0) {
+        ownedSkins.add(skin.id);
+        changed = true;
+      }
+    }
+    if (changed) notifyListeners();
   }
 
   Map<String, dynamic> toMap() {

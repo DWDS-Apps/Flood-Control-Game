@@ -98,7 +98,7 @@
 - [x] New High Score badge
 - [x] Play Again button
 - [x] Home button
-- [ ] Watch Ad to Continue (placeholder)
+- [x] Watch Ad to Continue (simulated via AdService, ready for real ads)
 
 ---
 
@@ -125,19 +125,19 @@
 
 ## Phase 10: Character Skins (MVP — 5)
 
-- [ ] Business Crocodile
-- [ ] Tourist
-- [ ] Detective
-- [ ] Lifeguard
-- [ ] Pirate
-- [ ] Skin select screen
+- [x] Business Crocodile (default skin)
+- [x] Tourist ($500, level 2)
+- [x] Detective ($1500, level 3)
+- [x] Lifeguard ($3000, level 5)
+- [x] Pirate ($5000, level 8)
+- [x] Skin select screen (Shop screen with equip flow)
 
 ---
 
 ## Phase 11: Progression & XP
 
 - [x] XP system (earned per run)
-- [ ] XP unlocks (skins, hats, animations, trails)
+- [x] XP unlocks (level-gated skins in shop)
 - [x] Level-up feedback
 
 ---
@@ -193,7 +193,7 @@
 
 - [x] Splash screen
 - [ ] App icon
-- [ ] Android APK build
+- [x] Android APK build
 - [ ] Crash reporting (Firebase Crashlytics)
 - [ ] Performance profiling (60 FPS validation)
 - [ ] Privacy policy page
