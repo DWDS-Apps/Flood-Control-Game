@@ -6,6 +6,7 @@ import '../models/ad_service.dart';
 import '../models/player_data.dart';
 import '../data/save_manager.dart';
 import '../data/shop_catalog.dart';
+import '../utils/game_logger.dart';
 import '../widgets/hud.dart';
 import '../theme/game_colors.dart';
 import 'main_menu_screen.dart';
@@ -36,9 +37,24 @@ class _GameScreenState extends State<GameScreen> {
     _adService.initialize();
     _game = FloodGame();
     _game.onGameOver = _handleGameOver;
-    _game.onScoreChanged = () => setState(() {});
-    _game.onMoneyChanged = () => setState(() {});
-    _game.onPowerUpChanged = () => setState(() {});
+    _game.onScoreChanged = () {
+      if (!mounted) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    };
+    _game.onMoneyChanged = () {
+      if (!mounted) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    };
+    _game.onPowerUpChanged = () {
+      if (!mounted) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    };
   }
 
   void _checkAchievements(GameResult result) {
@@ -75,21 +91,29 @@ class _GameScreenState extends State<GameScreen> {
   void _handleGameOver() {
     _lastResult = _game.getGameResult();
     _showGameOver = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
     _processRunResult();
   }
 
   void _watchAdToContinue() {
+    GameLogger.instance.i('GameScreen', 'adContinue requested');
     _adService.showRewardedAd(onComplete: (success) {
       if (!success || !mounted) return;
-      setState(() {
-        _showGameOver = false;
-        _game.isGameOver = false;
-        _game.isPaused = false;
-      });
+      GameLogger.instance.i('GameScreen', 'adContinue success=$success');
+      if (success) {
+        setState(() {
+          _showGameOver = false;
+          _game.isGameOver = false;
+          _game.isPaused = false;
+        });
+      }
     });
   }
 
   void _playAgain() {
+    GameLogger.instance.i('GameScreen', 'playAgain');
     setState(() {
       _showGameOver = false;
     });
@@ -97,6 +121,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _goHome() {
+    GameLogger.instance.i('GameScreen', 'goHome');
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(
         builder: (_) => MainMenuScreen(playerData: widget.playerData),
@@ -106,6 +131,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _togglePause() {
+    GameLogger.instance.d('GameScreen', 'pause=${!_isPaused}');
     setState(() {
       _isPaused = !_isPaused;
       _game.isPaused = _isPaused;
@@ -124,9 +150,7 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final floodWarning = _game.flood.topY < 540
-        ? (540 - _game.flood.topY) / 540
-        : 0.0;
+    final floodWarning = _game.flood.progress;
 
     final activePUs = _game.powerUpSystem.activePowerUps.map((apu) {
       final cfg = _game.powerUpSystem.getConfig(apu.type);

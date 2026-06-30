@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flame/game.dart';
+import '../utils/game_logger.dart';
 import 'components/player.dart';
 import 'components/ground.dart';
 import 'components/background.dart';
@@ -17,15 +18,15 @@ import 'systems/power_up_system.dart';
 enum PlayerAction { moveLeft, moveRight, jump, slide, none }
 
 class FloodGame extends FlameGame {
-  late PlayerComponent player;
-  late GroundComponent ground;
-  late BackgroundComponent background;
-  late FloodComponent flood;
-  late SpawnSystem spawnSystem;
+  late PlayerComponent player = PlayerComponent();
+  late GroundComponent ground = GroundComponent();
+  late BackgroundComponent background = BackgroundComponent();
+  late FloodComponent flood = FloodComponent();
+  late SpawnSystem spawnSystem = SpawnSystem();
   late CollisionSystem collisionSystem;
-  late ScoringSystem scoringSystem;
-  late DifficultySystem difficultySystem;
-  late PowerUpSystem powerUpSystem;
+  late ScoringSystem scoringSystem = ScoringSystem();
+  late DifficultySystem difficultySystem = DifficultySystem();
+  late PowerUpSystem powerUpSystem = PowerUpSystem(this);
 
   bool isGameOver = false;
   bool isPaused = false;
@@ -38,26 +39,15 @@ class FloodGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
-    difficultySystem = DifficultySystem();
-    scoringSystem = ScoringSystem();
-    powerUpSystem = PowerUpSystem(this);
-
-    background = BackgroundComponent();
+    final log = GameLogger.instance;
+    log.i('FloodGame', 'onLoad started');
     add(background);
-
-    ground = GroundComponent();
     add(ground);
-
-    player = PlayerComponent();
-    add(player);
-
-    flood = FloodComponent();
     add(flood);
-
-    spawnSystem = SpawnSystem();
+    add(player);
     add(spawnSystem);
-
     collisionSystem = CollisionSystem(this);
+    log.i('FloodGame', 'onLoad complete');
   }
 
   @override
@@ -74,8 +64,7 @@ class FloodGame extends FlameGame {
 
     scoringSystem.addDistance(dt * currentSpeed / 100);
 
-    final playerBottom = player.position.y;
-    if (flood.topY <= playerBottom) {
+    if (flood.rightX >= player.position.x) {
       triggerGameOver();
     }
 
@@ -108,6 +97,8 @@ class FloodGame extends FlameGame {
   }
 
   void handleObstacleHit(ObstacleComponent obstacle) {
+    final log = GameLogger.instance;
+    log.d('FloodGame', 'obstacleHit type=${obstacle.obstacleType.name} lane=${obstacle.lane}');
     add(CollectionEffect(
       text: obstacle.obstacleType == ObstacleType.large ? 'CRASH!' : 'OUCH!',
       color: const Color(0xFFFF4444),
@@ -116,12 +107,14 @@ class FloodGame extends FlameGame {
     ));
     if (obstacle.obstacleType == ObstacleType.large) {
       if (powerUpSystem.consumeShield()) {
+        log.d('FloodGame', 'shield consumed for large hit');
         return;
       }
       triggerGameOver();
     } else {
       if (!powerUpSystem.consumeShield()) {
         scoringSystem.resetCombo();
+        log.d('FloodGame', 'combo reset by small obstacle');
       }
       onScoreChanged?.call();
     }
@@ -133,6 +126,7 @@ class FloodGame extends FlameGame {
     final amount = luggage.tier.money * multiplier;
     scoringSystem.addMoney(amount, isGolden: isGolden);
     scoringSystem.incrementCombo();
+    GameLogger.instance.d('FloodGame', 'luggageCollect tier=${luggage.tier.type} amount=$amount combo=${scoringSystem.combo}');
     add(CollectionEffect(
       text: '\$$amount',
       color: luggage.tier.color,
@@ -146,6 +140,7 @@ class FloodGame extends FlameGame {
   void handlePowerUpCollect(PowerUpComponent powerUp) {
     final config = powerUp.powerUpConfig;
     powerUpSystem.activate(config.type, config.duration);
+    GameLogger.instance.i('FloodGame', 'powerUpCollect type=${config.name} dur=${config.duration}s');
     add(CollectionEffect(
       text: config.name,
       color: config.color,
@@ -156,6 +151,8 @@ class FloodGame extends FlameGame {
   }
 
   void triggerGameOver() {
+    final log = GameLogger.instance;
+    log.i('FloodGame', 'gameOver distance=${scoringSystem.distance.round()}m score=${scoringSystem.getFinalScore()}');
     isGameOver = true;
     onGameOver?.call();
   }
@@ -173,6 +170,7 @@ class FloodGame extends FlameGame {
   }
 
   void resetGame() {
+    GameLogger.instance.i('FloodGame', 'resetGame');
     isGameOver = false;
     isPaused = false;
     elapsedTime = 0;
